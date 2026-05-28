@@ -702,6 +702,89 @@ section + section { border-top: 1px solid var(--border); }
   font-size: 0.7rem;
 }
 
+/* ── TOOLS SECTION ──────────────────── */
+.tools-section { background: var(--ink); }
+.tools-section .section-label { color: rgba(245,244,240,0.25); }
+.tools-section .section-label::after { background: rgba(245,244,240,0.08); }
+.tools-section .section-title { color: #F5F4F0; }
+
+.tools-category { margin-bottom: 4.5rem; }
+.tools-cat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--cyan);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.tools-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: center;
+}
+
+.tool-box {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.9rem;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  width: 120px;
+}
+.tool-box.visible { opacity: 1; transform: translateY(0); }
+
+.tool-icon {
+  width: 90px; height: 90px;
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.tool-icon::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.tool-box:hover .tool-icon {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+.tool-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #F5F4F0;
+  text-align: center;
+  line-height: 1.2;
+  transition: color 0.3s;
+}
+.tool-box:hover .tool-name { color: var(--cyan); }
+
+.tool-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: rgba(245,244,240,0.35);
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin-top: -0.4rem;
+  line-height: 1.4;
+}
+
 /* ── WORK / BEHANCE ─────────────────── */
 .work-section { background: var(--ink2); }
 .work-section .section-label { color: rgba(245,244,240,0.3); }
@@ -989,6 +1072,7 @@ footer a { color: var(--cyan); text-decoration: none; }
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#tools">Tools</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#awards">Awards</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -1163,9 +1247,116 @@ footer a { color: var(--cyan); text-decoration: none; }
     </div>
   </section>
 
+  <!-- TOOLS -->
+  <section id="tools" class="tools-section">
+    <div class="section-label">03 — Tools & Knowledge</div>
+    <h2 class="section-title fade-in">MY TOOLKIT</h2>
+
+    <!-- SOFTWARE -->
+    <div class="tools-category">
+      <div class="tools-cat-label">S O F T W A R E</div>
+      <div class="tools-grid">
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#9B72F5,#7B2FFF);">Pr</div>
+          <div class="tool-name">Premiere Pro</div>
+          <div class="tool-sub">Editing & Timeline</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#2D3B8E,#1A2579);">Ae</div>
+          <div class="tool-name">After Effects</div>
+          <div class="tool-sub">Motion & VFX</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#1B5B74,#0E3F55);">Ps</div>
+          <div class="tool-name">Photoshop</div>
+          <div class="tool-sub">Design & Compositing</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#E8682A,#C94E14);">Dr</div>
+          <div class="tool-name">DaVinci Resolve</div>
+          <div class="tool-sub">Color Grading</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#F07A20,#D45F08);">Ai</div>
+          <div class="tool-name">Illustrator</div>
+          <div class="tool-sub">Vector & Graphics</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#E87D0D,#C66308);">Bl</div>
+          <div class="tool-name">Blender</div>
+          <div class="tool-sub">3D & Animation</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#1C1B2E,#2A2845);">OBS</div>
+          <div class="tool-name">OBS Studio</div>
+          <div class="tool-sub">Live Streaming</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AI TOOLS -->
+    <div class="tools-category">
+      <div class="tools-cat-label">A I &nbsp; T O O L S</div>
+      <div class="tools-grid">
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#2E2E2E,#1A1A1A); font-size:1.3rem;">So</div>
+          <div class="tool-name">Sora</div>
+          <div class="tool-sub">Video Generation</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#19C37D,#0FA86A);">GP</div>
+          <div class="tool-name">ChatGPT</div>
+          <div class="tool-sub">Scripts & Strategy</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#CC785C,#A85A3E);">Cl</div>
+          <div class="tool-name">Claude</div>
+          <div class="tool-sub">Writing & Analysis</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#8B5CF6,#6D28D9);">KL</div>
+          <div class="tool-name">Kling AI</div>
+          <div class="tool-sub">Video Generation</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#00D4B8,#00A896);">Fr</div>
+          <div class="tool-name">Freepik Spaces</div>
+          <div class="tool-sub">Image Generation</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#E91E8C,#C0156F);">Hi</div>
+          <div class="tool-name">Higgsfield</div>
+          <div class="tool-sub">Video Generation</div>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-icon" style="background:linear-gradient(145deg,#7B2FFF,#5500CC);">Lu</div>
+          <div class="tool-name">LumaLabs</div>
+          <div class="tool-sub">3D & Video AI</div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
   <!-- WORK -->
   <section id="work" class="work-section">
-    <div class="section-label">03 — Work</div>
+    <div class="section-label">04 — Work</div>
     <h2 class="section-title fade-in">MY PORTFOLIO</h2>
 
     <div class="behance-card fade-in">
@@ -1198,7 +1389,7 @@ footer a { color: var(--cyan); text-decoration: none; }
 
   <!-- AWARDS -->
   <section id="awards">
-    <div class="section-label">04 — Awards</div>
+    <div class="section-label">05 — Awards</div>
     <h2 class="section-title fade-in">RECOGNITION</h2>
 
     <div class="awards-row">
@@ -1222,7 +1413,7 @@ footer a { color: var(--cyan); text-decoration: none; }
 
   <!-- CONTACT -->
   <section id="contact" class="contact-section">
-    <div class="section-label" style="color:rgba(245,244,240,0.25);">05 — Contact</div>
+    <div class="section-label" style="color:rgba(245,244,240,0.25);">06 — Contact</div>
     <div class="contact-inner">
       <div class="fade-in">
         <h2 class="contact-big">LET'S<br>CREATE<br><span>TOGETHER</span></h2>
@@ -1366,7 +1557,7 @@ function initObserver(){
       if(e.isIntersecting) e.target.classList.add('visible');
     });
   },{threshold:0.12});
-  document.querySelectorAll('.fade-in,.exp-item,.award-cell').forEach(el=>io.observe(el));
+  document.querySelectorAll('.fade-in,.exp-item,.award-cell,.tool-box').forEach(el=>io.observe(el));
 }
 </script>
 </body>
